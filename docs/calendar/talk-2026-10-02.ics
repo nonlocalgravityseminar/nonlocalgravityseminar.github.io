@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-10-02@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20261002T120000Z
+DTEND:20261002T130000Z
+SUMMARY:Ghost-free infinite-derivative gravity
+DESCRIPTION:Speaker: Omar Haddad (University of Nottingham)\n\nInfinite-derivative gravity aims to avoid the Ostrogradsky ghost by choosing form factors with no additional poles. This talk explains the ghost-free conditions\, works through the propagator around flat space\, and discusses the price paid in initial conditions and nonlocal constraints.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

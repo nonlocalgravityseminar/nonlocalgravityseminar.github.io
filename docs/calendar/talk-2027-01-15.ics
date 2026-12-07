@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2027-01-15@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20270115T120000Z
+DTEND:20270115T130000Z
+SUMMARY:Causality and stability in infinite-derivative gravity
+DESCRIPTION:Speaker: Sofia Almeida (University of Lisbon)\n\nInfinite-derivative form factors can make gravity finite at short distances\, but they also introduce new pole structures and nonlocal propagation. This talk examines the conditions under which linearised infinite-derivative gravity preserves causality and avoids ghost-like instabilities. We compare the propagation of small perturbations around Minkowski and de Sitter backgrounds\, and discuss which features survive at the nonlinear level.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

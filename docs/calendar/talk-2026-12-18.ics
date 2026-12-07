@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-12-18@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20261218T120000Z
+DTEND:20261218T130000Z
+SUMMARY:How does the cosmic expansion equation remember the past?
+DESCRIPTION:Speaker: Marcus Reed (University of Oxford)\n\nIf two universes have the same expansion rate today\, can their past expansion histories still leave a difference in today's equations? Using the Deser–Woodard model as an example\, the talk starts from a given scale factor and computes how spacetime curvature at earlier times accumulates into the present nonlocal term. It then reverses the question: given an expansion history\, how can one reconstruct a compatible model function\, and why is that history alone still insufficient to distinguish between different gravity models?
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

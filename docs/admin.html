@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-zh-content="审核报名与报告提案。" content="Review registrations and talk proposals.">
+  <meta name="robots" content="noindex">
+  <title data-zh="管理后台 · 非局域引力研讨会">Administration · Nonlocal Gravity Seminar</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/language.js" defer></script>
+  <script src="./assets/admin.js" defer></script>
+</head>
+<body class="public-page page-admin">
+<header class="site-header">
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="./assets/mark.svg" width="40" height="40" alt="">
+    <span class="brand-name" data-zh="非局域引力研讨会">Nonlocal Gravity Seminar</span>
+  </a>
+  <nav class="site-nav" aria-label="Seminar navigation" data-zh-aria-label="研讨会导航">
+    <a href="./programme.html" data-zh="日程">Programme</a><a href="./participants.html" data-zh="参与者">Participants</a><a class="register-link" href="./register.html" data-zh="报名">Register</a>
+  </nav>
+  <div class="language-switch" role="group" aria-label="Language" data-zh-aria-label="界面语言">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+  </div>
+</header>
+<main class="site-main">
+<div class="page-intro">
+
+<h1 data-zh="管理后台">Administration</h1>
+<p class="page-lede" data-zh="审核报名与报告提案，决定是否公开发布。">Review registrations and talk proposals before they are published.</p>
+</div>
+<p class="form-status error" id="admin-setup" data-zh="尚未配置 GitHub 仓库。请先在 data/seminar.json 的 site.github 中填写 siteRepo 和 dataRepo，然后重新构建。">GitHub repositories are not configured yet. Fill in site.github.siteRepo and site.github.dataRepo in data/seminar.json, then rebuild.</p><p class="field-hint" id="admin-demo-link"><a href="./admin.html?demo=1" data-zh="预览管理界面">Preview the admin interface</a></p>
+<section class="admin-login" id="login-panel">
+<h2 data-zh="管理员登录">Administrator sign-in</h2>
+<p class="note" data-zh="使用 GitHub fine-grained token 登录：需要对私有数据仓库的 Issues 读权限，以及对公开站点仓库的 Contents 写权限。token 只保存在当前浏览器标签页，关闭标签页后清除。">Sign in with a GitHub fine-grained token that can read issues in the private data repository and write contents in the public site repository. The token stays in this browser tab and is cleared when the tab closes.</p>
+<form id="token-form" class="site-form" novalidate>
+  <label for="admin-token" data-zh="GitHub token">GitHub token</label>
+  <input id="admin-token" name="token" type="password" autocomplete="off" spellcheck="false" required>
+  <button type="submit" data-zh="登录">Sign in</button>
+  <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section id="admin-panel" hidden>
+  <div class="admin-toolbar">
+    <span id="admin-user"></span>
+    <button type="button" id="refresh" data-zh="刷新">Refresh</button>
+    <button type="button" id="signout" class="secondary" data-zh="退出">Sign out</button>
+  </div>
+  <div class="admin-tabs" role="tablist">
+    <button type="button" data-tab="registration" aria-selected="true" data-zh="报名">Registrations</button>
+    <button type="button" data-tab="talk" aria-selected="false" data-zh="报告提案">Talk proposals</button>
+    <button type="button" data-tab="manage" aria-selected="false" data-zh="报告管理">Manage talks</button>
+    <button type="button" data-tab="content" aria-selected="false" data-zh="站点内容">Site content</button>
+  </div>
+  <p class="form-status" id="admin-status" role="status" aria-live="polite"></p>
+  <div id="submissions" class="submissions"></div>
+  <section id="manage-panel" class="admin-subpanel" hidden></section>
+  <section id="content-panel" class="admin-subpanel" hidden></section>
+</section>
+<script type="application/json" id="admin-config">{"siteRepo": "", "dataRepo": "", "branch": "main"}</script>
+
+</main>
+<footer class="site-footer">
+  <p class="footer-copy">© 2026 Nonlocal Gravity Seminar · <span data-zh="线上系列研讨会">Online seminar series</span></p>
+</footer>
+</body>
+</html>

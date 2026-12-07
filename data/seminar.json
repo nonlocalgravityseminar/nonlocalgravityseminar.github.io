@@ -1,0 +1,292 @@
+{
+  "site": {
+    "name": "Nonlocal Gravity Seminar",
+    "nameZh": "非局域引力研讨会",
+    "year": 2026,
+    "description": "Upcoming talks, past seminars, programme and registration for the Nonlocal Gravity Seminar.",
+    "descriptionZh": "非局域引力研讨会的近期报告、往期报告、日程和参会注册。",
+    "about": [
+      "The Nonlocal Gravity Seminar is a regular online seminar series bringing together researchers working on nonlocal modifications of gravity and related topics. The series is open to researchers at all career stages, from PhD students and postdoctoral researchers to established and senior scientists, and aims to provide an inclusive forum for presenting recent developments, discussing open problems, and fostering new collaborations.",
+      "Nonlocal gravity replaces or extends the local differential operators of general relativity with nonlocal structures, typically inverse powers of the d'Alembertian or infinite-derivative form factors. Such structures appear in approaches to ultraviolet-complete and ghost-free gravity, in infrared modifications of gravity and cosmology, and in effective descriptions of quantum corrections. They offer promising routes towards resolving singularities, the cosmological constant problem and the late-time acceleration of the universe, while raising subtle questions about causality, stability, initial conditions and the interpretation of gravitational degrees of freedom.",
+      "The seminar aims to bring these different perspectives together, to encourage discussion across approaches, and to provide a welcoming environment in which established researchers and early-career scientists can exchange ideas and develop new collaborations."
+    ],
+    "aboutZh": [
+      "非局域引力研讨会是一个定期在线举行的系列研讨会，汇集研究非局域引力修改及相关课题的研究者。系列对所有职业阶段的研究者开放，从博士生、博士后到资深科学家，旨在提供一个包容的论坛，介绍最新进展、讨论开放问题并促成新的合作。",
+      "非局域引力用非局域结构取代或推广广义相对论中的局域微分算子，这些结构通常是达朗贝尔算子的负幂或无限阶导数形状因子。它们出现在紫外完备且无鬼的引力方案、引力的红外修改与宇宙学，以及量子修正的有效描述中。这些方案为处理奇点、宇宙学常数问题和宇宙晚期加速膨胀提供了有希望的途径，同时也带来了关于因果性、稳定性、初始条件以及引力自由度诠释的微妙问题。",
+      "研讨会希望把这些不同的视角聚在一起，鼓励不同进路之间的讨论，并为资深研究者与青年学者交流思想、发展新的合作提供一个友好的环境。"
+    ],
+    "scheduleNote": "Talks are usually held online on Fridays, 12:00–13:00 UTC.",
+    "scheduleNoteZh": "报告通常每周五 12:00–13:00 UTC 在线举行。",
+    "registrationUrl": "",
+    "contactEmail": "",
+    "youtubeUrl": "",
+    "organizers": [
+      {
+        "name": "Leonardo Modesto",
+        "affiliation": "University of Cagliari",
+        "affiliationZh": "卡利亚里大学"
+      }
+    ],
+    "participantsHeading": "Speakers & attendees",
+    "participantsHeadingZh": "报告人与参会者",
+    "participantsNote": "This list is compiled from seminar registrations. If you registered and would prefer not to be listed, please contact the organizers.",
+    "participantsNoteZh": "本名单根据研讨会报名整理。如果你已报名但不愿在此列出，请联系组织者。",
+    "programmeNote": "Talks are usually held online on Fridays, 12:00–13:00 UTC, and consist of a 50-minute presentation followed by Q&A.",
+    "programmeNoteZh": "报告通常每周五 12:00–13:00 UTC 在线举行，包括 50 分钟报告与问答环节。",
+    "formEndpoint": "",
+    "github": {
+      "siteRepo": "",
+      "dataRepo": "",
+      "branch": "main"
+    },
+    "tagline": "An online series on nonlocal modifications of gravity, from ultraviolet completion to cosmic expansion.",
+    "taglineZh": "聚焦非局域引力修改的在线系列研讨会：从紫外完备到宇宙膨胀。",
+    "webmasters": [
+      {
+        "name": "ZHAO Zhe",
+        "affiliation": "Fudan University",
+        "affiliationZh": "复旦大学",
+        "role": "Website administrator",
+        "roleZh": "网站管理员"
+      }
+    ]
+  },
+  "talks": [
+    {
+      "id": "talk-2026-12-11",
+      "section": "upcoming",
+      "date": "2026-12-11",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Does the gravitational potential near a point mass still diverge?",
+      "speaker": "Lena Fischer",
+      "affiliation": "University of Chicago",
+      "abstract": "In Newtonian gravity, the absolute value of the potential grows as one approaches a point mass. What happens at the origin if the point source in Poisson's equation is replaced by a Gaussian of finite width? Starting from this solvable example, the talk shows how it connects to a nonlocal weak-field equation and compares the short- and long-distance potentials. We close by discussing what this calculation can say about point sources, and what further information would be needed to decide whether black-hole singularities persist.",
+      "references": [
+        {
+          "text": "T. Biswas, E. Gerwick, T. Koivisto, A. Mazumdar. Towards singularity and ghost free theories of gravity. Phys. Rev. Lett. 108, 031101 (2012). arXiv:1110.5249",
+          "url": "https://arxiv.org/abs/1110.5249"
+        },
+        {
+          "text": "L. Modesto, T. de Paula Netto, I. L. Shapiro. On Newtonian singularities in higher derivative gravity models. JHEP 04, 098 (2015). arXiv:1412.0740",
+          "url": "https://arxiv.org/abs/1412.0740"
+        }
+      ]
+    },
+    {
+      "id": "talk-2026-12-18",
+      "section": "upcoming",
+      "date": "2026-12-18",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "How does the cosmic expansion equation remember the past?",
+      "speaker": "Marcus Reed",
+      "affiliation": "University of Oxford",
+      "abstract": "If two universes have the same expansion rate today, can their past expansion histories still leave a difference in today's equations? Using the Deser–Woodard model as an example, the talk starts from a given scale factor and computes how spacetime curvature at earlier times accumulates into the present nonlocal term. It then reverses the question: given an expansion history, how can one reconstruct a compatible model function, and why is that history alone still insufficient to distinguish between different gravity models?",
+      "references": [
+        {
+          "text": "S. Deser, R. P. Woodard. Nonlocal Cosmology. Phys. Rev. Lett. 99, 111301 (2007).",
+          "url": "https://arxiv.org/abs/0706.2151"
+        },
+        {
+          "text": "C. Deffayet, R. P. Woodard. Reconstructing the Distortion Function for Nonlocal Cosmology. JCAP 08, 023 (2009).",
+          "url": "https://arxiv.org/abs/0904.0961"
+        }
+      ]
+    },
+    {
+      "id": "talk-2026-11-27",
+      "section": "archive",
+      "date": "2026-11-27",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Testing nonlocal models with gravitational-wave waveforms",
+      "speaker": "Priya Nair",
+      "affiliation": "Perimeter Institute for Theoretical Physics",
+      "abstract": "Imagine two detectors recording the gravitational-wave and electromagnetic signals from the same binary merger. What distance estimates do the two signals give? Starting from the same initial waveform, the talk compares how the wave amplitude falls off with propagation distance in general relativity and in a nonlocal gravity model. Using events with electromagnetic counterparts, we explain step by step how to pair the luminosity distance inferred from the waveform with the host-galaxy redshift, and discuss how the uncertainty in the source inclination affects this test.",
+      "references": [
+        {
+          "text": "E. Belgacem, Y. Dirian, S. Foffa, M. Maggiore. Gravitational-wave luminosity distance in modified gravity theories. Phys. Rev. D 97, 104066 (2018).",
+          "url": "https://doi.org/10.1103/PhysRevD.97.104066"
+        },
+        {
+          "text": "E. Belgacem, Y. Dirian, A. Finke, S. Foffa, M. Maggiore. Nonlocal gravity and gravitational-wave observations. arXiv:1907.02047 (2019).",
+          "url": "https://arxiv.org/abs/1907.02047"
+        }
+      ]
+    },
+    {
+      "id": "talk-2026-11-13",
+      "section": "archive",
+      "date": "2026-11-13",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Putting a nonlocal integral kernel on a grid",
+      "speaker": "Daniel Cho",
+      "affiliation": "Seoul National University",
+      "abstract": "In a one-dimensional nonlocal diffusion equation, how far should a grid point interact with its neighbours? Starting from an integral kernel with finite range, the talk rewrites the integral as a weighted sum on the grid and tests the error of the discrete operator against a known function. We first fix the interaction range and refine the grid, then shrink the grid spacing and the interaction range together; comparing the two sets of results shows when the computation approaches the original integral model and when it starts to approach the local diffusion equation.",
+      "references": [
+        {
+          "text": "X. Tian, Q. Du. Asymptotically Compatible Schemes and Applications to Robust Discretization of Nonlocal Models. SIAM J. Numer. Anal. 52, 1641–1665 (2014).",
+          "url": "https://doi.org/10.1137/130942644"
+        },
+        {
+          "text": "Q. Du, L. Ju, J. Lu, X. Tian. Numerical analysis of a class of penalty discontinuous Galerkin methods for nonlocal diffusion problems. arXiv:2408.07261 (2024).",
+          "url": "https://arxiv.org/abs/2408.07261"
+        }
+      ]
+    },
+    {
+      "id": "talk-2027-01-15",
+      "section": "upcoming",
+      "date": "2027-01-15",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Causality and stability in infinite-derivative gravity",
+      "speaker": "Sofia Almeida",
+      "affiliation": "University of Lisbon",
+      "abstract": "Infinite-derivative form factors can make gravity finite at short distances, but they also introduce new pole structures and nonlocal propagation. This talk examines the conditions under which linearised infinite-derivative gravity preserves causality and avoids ghost-like instabilities. We compare the propagation of small perturbations around Minkowski and de Sitter backgrounds, and discuss which features survive at the nonlinear level.",
+      "references": [
+        {
+          "text": "E. Tomboulis. Superrenormalizable gauge and gravitational theories. arXiv:hep-th/9702146",
+          "url": "https://arxiv.org/abs/hep-th/9702146"
+        },
+        {
+          "text": "T. Biswas, A. Conroy, A. S. Koshelev, A. Mazumdar. Generalized ghost-free quadratic curvature gravity. arXiv:1308.2319",
+          "url": "https://arxiv.org/abs/1308.2319"
+        }
+      ]
+    },
+    {
+      "id": "talk-2026-10-30",
+      "section": "archive",
+      "date": "2026-10-30",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Form factors and the Newtonian limit",
+      "speaker": "Ethan Brooks",
+      "affiliation": "Brown University",
+      "abstract": "Nonlocal form factors modify the graviton propagator and, in the weak-field limit, the Newtonian potential. This talk derives the static potential for a family of entire functions, compares its short- and long-distance behaviour, and discusses how laboratory tests and Lunar Laser Ranging constrain the scale of nonlocality.",
+      "references": [
+        {
+          "text": "T. Biswas, E. Gerwick, T. Koivisto, A. Mazumdar. Towards singularity and ghost free theories of gravity. Phys. Rev. Lett. 108, 031101 (2012). arXiv:1110.5249",
+          "url": "https://arxiv.org/abs/1110.5249"
+        },
+        {
+          "text": "L. Modesto, T. de Paula Netto, I. L. Shapiro. On Newtonian singularities in higher derivative gravity models. JHEP 04, 098 (2015). arXiv:1412.0740",
+          "url": "https://arxiv.org/abs/1412.0740"
+        }
+      ]
+    },
+    {
+      "id": "talk-2026-10-16",
+      "section": "archive",
+      "date": "2026-10-16",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Nonlocal cosmology after Planck",
+      "speaker": "Hana Sato",
+      "affiliation": "University of Tokyo",
+      "abstract": "Nonlocal corrections motivated by quantum gravity can drive cosmic acceleration without a cosmological constant. This talk reviews the background cosmology of the Deser–Woodard and related models, compares their predictions with Planck and supernova data, and discusses the remaining degeneracies with dynamical dark energy.",
+      "references": [
+        {
+          "text": "S. Deser, R. P. Woodard. Nonlocal Cosmology. Phys. Rev. Lett. 99, 111301 (2007). arXiv:0706.2151",
+          "url": "https://arxiv.org/abs/0706.2151"
+        },
+        {
+          "text": "M. Maggiore. Nonlocal gravity and dark energy. arXiv:1312.1155 (2013).",
+          "url": "https://arxiv.org/abs/1312.1155"
+        }
+      ]
+    },
+    {
+      "id": "talk-2026-10-02",
+      "section": "archive",
+      "date": "2026-10-02",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Ghost-free infinite-derivative gravity",
+      "speaker": "Omar Haddad",
+      "affiliation": "University of Nottingham",
+      "abstract": "Infinite-derivative gravity aims to avoid the Ostrogradsky ghost by choosing form factors with no additional poles. This talk explains the ghost-free conditions, works through the propagator around flat space, and discusses the price paid in initial conditions and nonlocal constraints.",
+      "references": [
+        {
+          "text": "T. Biswas, A. Conroy, A. S. Koshelev, A. Mazumdar. Generalized ghost-free quadratic curvature gravity. arXiv:1308.2319",
+          "url": "https://arxiv.org/abs/1308.2319"
+        },
+        {
+          "text": "N. Barnaby, N. Kamran. Dynamics with infinitely many derivatives: the initial value problem. arXiv:0709.3965",
+          "url": "https://arxiv.org/abs/0709.3965"
+        }
+      ]
+    },
+    {
+      "id": "talk-2026-09-18",
+      "section": "archive",
+      "date": "2026-09-18",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC",
+      "title": "Initial conditions for nonlocal equations",
+      "speaker": "Clara Weiss",
+      "affiliation": "University of Vienna",
+      "abstract": "Nonlocal equations of motion require more than the usual finite set of initial data. This talk compares the initial-value problem for integral-kernel models and infinite-derivative equations, explains how the extra data can be fixed by physical boundary conditions, and illustrates the resulting evolution in a simple cosmological model.",
+      "references": [
+        {
+          "text": "N. Barnaby, N. Kamran. Dynamics with infinitely many derivatives: the initial value problem. arXiv:0709.3965",
+          "url": "https://arxiv.org/abs/0709.3965"
+        },
+        {
+          "text": "S. Deser, R. P. Woodard. Nonlocal Cosmology. Phys. Rev. Lett. 99, 111301 (2007). arXiv:0706.2151",
+          "url": "https://arxiv.org/abs/0706.2151"
+        }
+      ]
+    }
+  ],
+  "participants": [
+    {
+      "name": "Lena Fischer",
+      "affiliation": "University of Chicago"
+    },
+    {
+      "name": "Marcus Reed",
+      "affiliation": "University of Oxford"
+    },
+    {
+      "name": "Priya Nair",
+      "affiliation": "Perimeter Institute for Theoretical Physics"
+    },
+    {
+      "name": "Daniel Cho",
+      "affiliation": "Seoul National University"
+    },
+    {
+      "name": "Maya Chen",
+      "affiliation": "University of Toronto"
+    },
+    {
+      "name": "Ravi Menon",
+      "affiliation": "Indian Institute of Science"
+    },
+    {
+      "name": "Elena Rossi",
+      "affiliation": "University of Bologna"
+    },
+    {
+      "name": "Tomáš Novák",
+      "affiliation": "Charles University"
+    },
+    {
+      "name": "Aisha Rahman",
+      "affiliation": "University of Cape Town"
+    }
+  ]
+}

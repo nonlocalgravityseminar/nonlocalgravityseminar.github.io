@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-12-11@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20261211T120000Z
+DTEND:20261211T130000Z
+SUMMARY:Does the gravitational potential near a point mass still diverge?
+DESCRIPTION:Speaker: Lena Fischer (University of Chicago)\n\nIn Newtonian gravity\, the absolute value of the potential grows as one approaches a point mass. What happens at the origin if the point source in Poisson's equation is replaced by a Gaussian of finite width? Starting from this solvable example\, the talk shows how it connects to a nonlocal weak-field equation and compares the short- and long-distance potentials. We close by discussing what this calculation can say about point sources\, and what further information would be needed to decide whether black-hole singularities persist.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-09-18@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20260918T120000Z
+DTEND:20260918T130000Z
+SUMMARY:Initial conditions for nonlocal equations
+DESCRIPTION:Speaker: Clara Weiss (University of Vienna)\n\nNonlocal equations of motion require more than the usual finite set of initial data. This talk compares the initial-value problem for integral-kernel models and infinite-derivative equations\, explains how the extra data can be fixed by physical boundary conditions\, and illustrates the resulting evolution in a simple cosmological model.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-11-27@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20261127T120000Z
+DTEND:20261127T130000Z
+SUMMARY:Testing nonlocal models with gravitational-wave waveforms
+DESCRIPTION:Speaker: Priya Nair (Perimeter Institute for Theoretical Physics)\n\nImagine two detectors recording the gravitational-wave and electromagnetic signals from the same binary merger. What distance estimates do the two signals give? Starting from the same initial waveform\, the talk compares how the wave amplitude falls off with propagation distance in general relativity and in a nonlocal gravity model. Using events with electromagnetic counterparts\, we explain step by step how to pair the luminosity distance inferred from the waveform with the host-galaxy redshift\, and discuss how the uncertainty in the source inclination affects this test.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-10-30@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20261030T120000Z
+DTEND:20261030T130000Z
+SUMMARY:Form factors and the Newtonian limit
+DESCRIPTION:Speaker: Ethan Brooks (Brown University)\n\nNonlocal form factors modify the graviton propagator and\, in the weak-field limit\, the Newtonian potential. This talk derives the static potential for a family of entire functions\, compares its short- and long-distance behaviour\, and discusses how laboratory tests and Lunar Laser Ranging constrain the scale of nonlocality.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

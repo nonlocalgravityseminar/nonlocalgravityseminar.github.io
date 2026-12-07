@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-11-13@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20261113T120000Z
+DTEND:20261113T130000Z
+SUMMARY:Putting a nonlocal integral kernel on a grid
+DESCRIPTION:Speaker: Daniel Cho (Seoul National University)\n\nIn a one-dimensional nonlocal diffusion equation\, how far should a grid point interact with its neighbours? Starting from an integral kernel with finite range\, the talk rewrites the integral as a weighted sum on the grid and tests the error of the discrete operator against a known function. We first fix the interaction range and refine the grid\, then shrink the grid spacing and the interaction range together\; comparing the two sets of results shows when the computation approaches the original integral model and when it starts to approach the local diffusion equation.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

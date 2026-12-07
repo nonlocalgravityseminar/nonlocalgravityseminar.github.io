@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-zh-content="报名参加非局域引力研讨会系列。" content="Register for the Nonlocal Gravity Seminar series.">
+  <title data-zh="参会注册 · 非局域引力研讨会">Registration · Nonlocal Gravity Seminar</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/language.js" defer></script>
+  <script src="./assets/forms.js" defer></script>
+</head>
+<body class="public-page page-register">
+<header class="site-header">
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="./assets/mark.svg" width="40" height="40" alt="">
+    <span class="brand-name" data-zh="非局域引力研讨会">Nonlocal Gravity Seminar</span>
+  </a>
+  <nav class="site-nav" aria-label="Seminar navigation" data-zh-aria-label="研讨会导航">
+    <a href="./programme.html" data-zh="日程">Programme</a><a href="./participants.html" data-zh="参与者">Participants</a><a class="register-link" href="./register.html" aria-current="page" data-zh="报名">Register</a>
+  </nav>
+  <div class="language-switch" role="group" aria-label="Language" data-zh-aria-label="界面语言">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+  </div>
+</header>
+<main class="site-main">
+<div class="page-intro">
+
+<h1 data-zh="参会注册">Registration</h1>
+<p class="page-lede" data-zh="填写一次即可登记参加非局域引力研讨会系列。每条报名都会由组织者确认后才出现在公开的参与者名单中。">Register once to attend the Nonlocal Gravity Seminar series. The organizers review every entry before it appears in the public participant list.</p>
+</div>
+<div class="form-layout">
+<div class="form-card">
+<form class="site-form" method="post" data-form="register" data-endpoint="" novalidate>
+  <div class="field-row">
+    <div>
+      <label for="reg-name" data-zh="姓名">Name</label>
+      <input id="reg-name" name="name" autocomplete="name" maxlength="100" required>
+    </div>
+    <div>
+      <label for="reg-affiliation" data-zh="单位（可选）">Affiliation (optional)</label>
+      <input id="reg-affiliation" name="affiliation" autocomplete="organization" maxlength="200">
+    </div>
+  </div>
+  <label for="reg-email" data-zh="邮箱">Email address</label>
+  <input id="reg-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+  <p class="field-hint" data-zh="仅用于研讨会联络，不会公开。">Used only to contact you about the seminar. It is never published.</p>
+  <label class="checkbox"><input type="checkbox" name="public" checked> <span data-zh="在公开的参与者页面列出我的姓名和单位。">List my name and affiliation on the public participants page.</span></label>
+  <p class="field-hint" data-zh="组织者审核后才会公开。">Nothing is published until an organizer approves it.</p>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="started" value="">
+  <button type="submit" data-zh="提交报名">Submit registration</button>
+</form>
+<p class="form-status" role="status" aria-live="polite"></p>
+<p class="form-switch"><span data-zh="想作报告？">Want to give a talk?</span> <a href="./submit-talk.html" data-zh="提交报告提案 →">Submit a talk proposal →</a></p>
+</div>
+<aside class="form-aside">
+<p class="eyebrow" data-zh="接下来">What happens next</p>
+<ol class="steps">
+  <li><span class="step-number">01</span><div><p class="step-title" data-zh="提交表格">Submit the form</p><p class="step-text" data-zh="填写姓名、单位和邮箱。">Tell us your name, affiliation and email.</p></div></li>
+  <li><span class="step-number">02</span><div><p class="step-title" data-zh="组织者审核">Organizers review</p><p class="step-text" data-zh="每条报名都会先经过审核。">Every entry is checked before publication.</p></div></li>
+  <li><span class="step-number">03</span><div><p class="step-title" data-zh="出现在名单">Appear on the list</p><p class="step-text" data-zh="通过后才会加入参与者页面。">Approved names are added to the participants page.</p></div></li>
+</ol>
+</aside>
+</div>
+<section class="credits" aria-label="Organizers" data-zh-aria-label="组织者">
+<p class="credit-label"><a class="credit-admin-link" href="./admin.html" data-zh="组织者">Organizers</a><span data-zh="：">:</span></p>
+<ul class="credit-list">
+<li class="credit-person"><span class="credit-name">Leonardo Modesto</span> <span class="credit-affiliation" data-zh="（卡利亚里大学）">(University of Cagliari)</span></li><li class="credit-person"><span class="credit-name">ZHAO Zhe</span> <span class="credit-affiliation" data-zh="（复旦大学）">(Fudan University)</span><span class="credit-sep" aria-hidden="true">·</span><span class="credit-role" data-zh="网站管理员">Website administrator</span></li>
+</ul>
+</section>
+</main>
+<footer class="site-footer">
+  <p class="footer-copy">© 2026 Nonlocal Gravity Seminar · <span data-zh="线上系列研讨会">Online seminar series</span></p>
+</footer>
+</body>
+</html>

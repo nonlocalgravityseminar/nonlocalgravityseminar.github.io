@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+_site/
+node_modules/
+.wrangler/
+worker/.dev.vars
+preview/
+.nlg/
+.local-admin/
+backup-original/
+.gh-config/

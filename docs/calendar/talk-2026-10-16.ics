@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nonlocal Gravity Seminar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:talk-2026-10-16@nonlocal-gravity-seminar
+DTSTAMP:20261207T104517Z
+DTSTART:20261016T120000Z
+DTEND:20261016T130000Z
+SUMMARY:Nonlocal cosmology after Planck
+DESCRIPTION:Speaker: Hana Sato (University of Tokyo)\n\nNonlocal corrections motivated by quantum gravity can drive cosmic acceleration without a cosmological constant. This talk reviews the background cosmology of the Deser–Woodard and related models\, compares their predictions with Planck and supernova data\, and discusses the remaining degeneracies with dynamical dark energy.
+LOCATION:Online
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
