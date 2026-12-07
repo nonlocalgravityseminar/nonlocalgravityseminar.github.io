@@ -35,8 +35,8 @@
     "programmeNoteZh": "报告通常每周五 12:00–13:00 UTC 在线举行，包括 50 分钟报告与问答环节。",
     "formEndpoint": "",
     "github": {
-      "siteRepo": "",
-      "dataRepo": "",
+      "siteRepo": "nonlocalgravityseminar/nonlocalgravityseminar.github.io",
+      "dataRepo": "nonlocalgravityseminar/nonlocal-gravity-data",
       "branch": "main"
     },
     "tagline": "An online series on nonlocal modifications of gravity, from ultraviolet completion to cosmic expansion.",

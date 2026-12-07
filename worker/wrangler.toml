@@ -4,9 +4,9 @@ compatibility_date = "2026-11-01"
 
 [vars]
 # Owner/name of the PRIVATE repository that stores submissions as GitHub Issues.
-GITHUB_REPO = "REPLACE_OWNER/nonlocal-gravity-data"
+GITHUB_REPO = "nonlocalgravityseminar/nonlocal-gravity-data"
 # Public site origin(s), comma separated. Include a custom domain if you add one.
-ALLOWED_ORIGINS = "https://REPLACE_OWNER.github.io,http://127.0.0.1:8000,http://localhost:8000"
+ALLOWED_ORIGINS = "https://nonlocalgravityseminar.github.io,http://127.0.0.1:8000,http://localhost:8000"
 # Optional: send an email through Resend in addition to GitHub notifications.
 # ADMIN_EMAIL = "you@example.org"
 # EMAIL_FROM = "Nonlocal Gravity Seminar <onboarding@resend.dev>"
