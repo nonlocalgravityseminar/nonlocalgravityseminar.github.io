@@ -30,6 +30,12 @@
     status.classList.remove('error', 'success');
   }
 
+  function resetTurnstile() {
+    if (window.turnstile) {
+      try { window.turnstile.reset(); } catch { /* Widget may not be ready. */ }
+    }
+  }
+
   function fail(english, chinese, field) {
     say(english, chinese);
     if (status) status.classList.add('error');
@@ -37,6 +43,7 @@
       field.setAttribute('aria-invalid', 'true');
       field.focus();
     }
+    resetTurnstile();
   }
 
   function succeeded(english, chinese) {
@@ -82,6 +89,8 @@
       website: text('website'),
       started: Number(started ? started.value : 0)
     };
+    const turnstile = form.querySelector('[name="cf-turnstile-response"]');
+    if (turnstile) data.turnstileToken = turnstile.value || '';
     if (form.dataset.form === 'register') {
       data.name = text('name');
       data.email = text('email');
@@ -129,6 +138,14 @@
     if (problem) {
       fail(problem.en, problem.zh, problem.field);
       return;
+    }
+
+    if (form.querySelector('.cf-turnstile')) {
+      const token = form.querySelector('[name="cf-turnstile-response"]');
+      if (!token || !token.value) {
+        fail('Please complete the verification.', '请完成人机验证。');
+        return;
+      }
     }
 
     const endpoint = (form.dataset.endpoint || '').replace(/\/+$/, '');

@@ -264,6 +264,17 @@ def organizers_html(site):
 </ul>
 </section>"""
 
+def turnstile_parts(site):
+    key = (site.get("turnstileSiteKey") or "").strip()
+    if not key:
+        return "", ""
+    widget = (f'<div class="cf-turnstile" data-sitekey="{attr(key)}" '
+              f'data-theme="light"></div>')
+    script = ('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" '
+              'async defer></script>')
+    return widget, script
+
+
 def honeypot():
     return ('<div class="hp" aria-hidden="true"><label>Website'
             '<input name="website" tabindex="-1" autocomplete="off"></label></div>'
@@ -661,6 +672,7 @@ def build_participants(site, participants, talks, speaker_links=None):
 
 
 def build_register(site):
+    turnstile_widget, turnstile_script = turnstile_parts(site)
     note = ("Register once to attend the Nonlocal Gravity Seminar series. The organizers "
             "review every entry before it appears in the public participant list.")
     note_zh = ("填写一次即可登记参加非局域引力研讨会系列。每条报名都会由组织者确认后"
@@ -673,7 +685,7 @@ def build_register(site):
   <li><span class="step-number">03</span><div><p class="step-title" data-zh="出现在名单">Appear on the list</p><p class="step-text" data-zh="通过后才会加入参与者页面。">Approved names are added to the participants page.</p></div></li>
 </ol>
 </aside>"""
-    body = f"""{page_intro("", "", "Registration", "参会注册", note, note_zh)}
+    body = f"""{turnstile_script}{page_intro("", "", "Registration", "参会注册", note, note_zh)}
 <div class="form-layout">
 <div class="form-card">
 <form class="site-form" method="post" data-form="register" data-endpoint="{attr(site.get("formEndpoint", ""))}" novalidate>
@@ -692,6 +704,7 @@ def build_register(site):
   <p class="field-hint" data-zh="仅用于研讨会联络，不会公开。">Used only to contact you about the seminar. It is never published.</p>
   <label class="checkbox"><input type="checkbox" name="public" checked> <span data-zh="在公开的参与者页面列出我的姓名和单位。">List my name and affiliation on the public participants page.</span></label>
   <p class="field-hint" data-zh="组织者审核后才会公开。">Nothing is published until an organizer approves it.</p>
+  {turnstile_widget}
   {honeypot()}
   <button type="submit" data-zh="提交报名">Submit registration</button>
 </form>
@@ -713,6 +726,7 @@ def build_register(site):
 
 
 def build_submit_talk(site):
+    turnstile_widget, turnstile_script = turnstile_parts(site)
     note = ("Propose a talk for the Nonlocal Gravity Seminar. The organizers will review "
             "your proposal and arrange a date. Titles, abstracts and references are "
             "published exactly as submitted.")
@@ -726,7 +740,7 @@ def build_submit_talk(site):
   <li><span class="step-number">03</span><div><p class="step-title" data-zh="按原文发布">Published as submitted</p><p class="step-text" data-zh="你的文字不会被翻译或改写。">Your text is not translated or edited.</p></div></li>
 </ol>
 </aside>"""
-    body = f"""{page_intro("", "", "Submit a talk", "提交报告", note, note_zh)}
+    body = f"""{turnstile_script}{page_intro("", "", "Submit a talk", "提交报告", note, note_zh)}
 <div class="form-layout">
 <div class="form-card">
 <form class="site-form" method="post" data-form="talk" data-endpoint="{attr(site.get("formEndpoint", ""))}" novalidate>
@@ -755,6 +769,7 @@ def build_submit_talk(site):
   <label for="talk-notes" data-zh="备注（可选）">Anything else? (optional)</label>
   <textarea id="talk-notes" name="notes" rows="3" maxlength="2000"></textarea>
   <p class="field-hint" data-zh="例如期望时间、设备需求等。">For example preferred time or AV needs.</p>
+  {turnstile_widget}
   {honeypot()}
   <button type="submit" data-zh="提交报告提案">Submit proposal</button>
 </form>

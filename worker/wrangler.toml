@@ -10,3 +10,7 @@ ALLOWED_ORIGINS = "https://nonlocalgravityseminar.github.io,http://127.0.0.1:800
 # Optional: send an email through Resend in addition to GitHub notifications.
 # ADMIN_EMAIL = "you@example.org"
 # EMAIL_FROM = "Nonlocal Gravity Seminar <onboarding@resend.dev>"
+
+# Optional Turnstile secret. Set this via `wrangler secret put TURNSTILE_SECRET`
+# only after the site has a Turnstile site key configured.
+# Required for IP rate limiting: bind a KV namespace as RATE_LIMIT.

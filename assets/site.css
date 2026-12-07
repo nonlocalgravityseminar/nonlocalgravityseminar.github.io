@@ -1265,3 +1265,5 @@ body { overflow-x: clip; }
   text-decoration: none;
 }
 .form-switch a:hover { text-decoration: underline; }
+
+.cf-turnstile { margin-top: 1.2rem; }

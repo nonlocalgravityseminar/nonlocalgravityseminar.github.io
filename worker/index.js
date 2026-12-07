@@ -146,6 +146,48 @@ async function createIssue(env, submission) {
   return response.json();
 }
 
+async function sha256(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map(byte => byte.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function overLimit(env, key, limit) {
+  const kv = env.RATE_LIMIT;
+  if (!kv || typeof kv.get !== 'function') return false;
+  try {
+    const count = Number(await kv.get(key)) || 0;
+    if (count >= limit) return true;
+    await kv.put(key, String(count + 1), {expirationTtl: 3600});
+  } catch {
+    // A missing or unavailable KV binding must not take the form offline.
+    return false;
+  }
+  return false;
+}
+
+async function verifyTurnstile(env, request, token) {
+  if (!env.TURNSTILE_SECRET) return true;
+  if (!token) return false;
+  try {
+    const form = new FormData();
+    form.append('secret', env.TURNSTILE_SECRET);
+    form.append('response', token);
+    const ip = request.headers.get('CF-Connecting-IP');
+    if (ip) form.append('remoteip', ip);
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: form
+    });
+    const result = await response.json();
+    return result.success === true;
+  } catch {
+    return false;
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
@@ -210,9 +252,21 @@ export default {
       return json({ok: true}, 200, headers);
     }
 
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    if (ip && await overLimit(env, 'ip:' + ip, 8)) {
+      return json({error: 'Too many submissions. Please try again later.'}, 429, headers);
+    }
+    const turnstileToken = text(body.turnstileToken, 2048);
+    if (!(await verifyTurnstile(env, request, turnstileToken))) {
+      return json({error: 'Verification failed. Refresh the page and try again.'}, 403, headers);
+    }
+
     const email = text(body.email, 254).toLowerCase();
     if (!EMAIL.test(email)) {
       return json({error: 'Enter a valid email address.'}, 400, headers);
+    }
+    if (await overLimit(env, 'email:' + await sha256(email), 3)) {
+      return json({error: 'Too many submissions. Please try again later.'}, 429, headers);
     }
 
     let submission;
