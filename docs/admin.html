@@ -31,7 +31,7 @@
 <h1 data-zh="管理后台">Administration</h1>
 <p class="page-lede" data-zh="审核报名与报告提案，决定是否公开发布。">Review registrations and talk proposals before they are published.</p>
 </div>
-<p class="form-status error" id="admin-setup" data-zh="尚未配置 GitHub 仓库。请先在 data/seminar.json 的 site.github 中填写 siteRepo 和 dataRepo，然后重新构建。">GitHub repositories are not configured yet. Fill in site.github.siteRepo and site.github.dataRepo in data/seminar.json, then rebuild.</p><p class="field-hint" id="admin-demo-link"><a href="./admin.html?demo=1" data-zh="预览管理界面">Preview the admin interface</a></p>
+
 <section class="admin-login" id="login-panel">
 <h2 data-zh="管理员登录">Administrator sign-in</h2>
 <p class="note" data-zh="使用 GitHub fine-grained token 登录：需要对私有数据仓库的 Issues 读权限，以及对公开站点仓库的 Contents 写权限。token 只保存在当前浏览器标签页，关闭标签页后清除。">Sign in with a GitHub fine-grained token that can read issues in the private data repository and write contents in the public site repository. The token stays in this browser tab and is cleared when the tab closes.</p>
@@ -59,7 +59,7 @@
   <section id="manage-panel" class="admin-subpanel" hidden></section>
   <section id="content-panel" class="admin-subpanel" hidden></section>
 </section>
-<script type="application/json" id="admin-config">{"siteRepo": "", "dataRepo": "", "branch": "main"}</script>
+<script type="application/json" id="admin-config">{"siteRepo": "nonlocalgravityseminar/nonlocalgravityseminar.github.io", "dataRepo": "nonlocalgravityseminar/nonlocal-gravity-data", "branch": "main"}</script>
 
 </main>
 <footer class="site-footer">
