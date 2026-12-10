@@ -58,6 +58,37 @@
     elements.status.classList.toggle('success', kind === 'success');
   }
 
+  const WEEKDAYS = [
+    ['Monday', 'Monday', '周一'],
+    ['Tuesday', 'Tuesday', '周二'],
+    ['Wednesday', 'Wednesday', '周三'],
+    ['Thursday', 'Thursday', '周四'],
+    ['Friday', 'Friday', '周五'],
+    ['Saturday', 'Saturday', '周六'],
+    ['Sunday', 'Sunday', '周日']
+  ];
+
+  function weekdayInfo(value) {
+    return WEEKDAYS.find(item => item[0] === value) || WEEKDAYS[4];
+  }
+
+  function scheduleText(day, start, end, programme) {
+    const info = weekdayInfo(day);
+    const plural = info[1] + 's';
+    const en = programme
+      ? `Talks are usually held online on ${plural}, ${start}–${end} UTC, and consist of a 50-minute talk followed by Q&A.`
+      : `Talks are usually held online on ${plural}, ${start}–${end} UTC.`;
+    const zh = programme
+      ? `报告通常每${info[2]} ${start}–${end} UTC 在线举行，每场 50 分钟报告加问答。`
+      : `报告通常每${info[2]} ${start}–${end} UTC 在线举行。`;
+    return [en, zh];
+  }
+
+  function siteDefaultTime() {
+    return (seminar && seminar.site && seminar.site.defaultTalkTime)
+      || {start: '12:00', end: '13:00', timezone: 'UTC'};
+  }
+
   function updateUserLabel() {
     if (elements.user) {
       elements.user.textContent = user ? t('Signed in as ', '已登录：') + user : '';
@@ -263,12 +294,13 @@
                   node('p', 'submission-notes', submission.notes));
     }
 
+    const defaults = siteDefaultTime();
     const schedule = node('div', 'schedule-fields');
     schedule.append(
       scheduleField(t('Date', '日期'), makeInput('date', 'date', submission.preferredDate || '', {required: true})),
-      scheduleField(t('Start', '开始'), makeInput('time', 'start', '12:00')),
-      scheduleField(t('End', '结束'), makeInput('time', 'end', '13:00')),
-      scheduleField(t('Time zone', '时区'), makeInput('text', 'timezone', 'UTC')),
+      scheduleField(t('Start', '开始'), makeInput('time', 'start', defaults.start || '12:00')),
+      scheduleField(t('End', '结束'), makeInput('time', 'end', defaults.end || '13:00')),
+
       scheduleField(t('Section', '栏目'), (() => {
         const select = document.createElement('select');
         select.dataset.name = 'section';
@@ -284,6 +316,7 @@
       })())
     );
     card.append(schedule);
+    card.append(node('p', 'field-hint', t('Times are entered and stored in UTC.', '时间以 UTC 填写和保存。')));
 
     const actions = node('div', 'submission-actions');
     const approve = node('button', '', t('Approve & publish', '通过并发布'));
@@ -497,10 +530,13 @@
 
   function organizerRow(person = {}) {
     const row = node('div', 'organizer-row');
+    const email = textInput('organizer-email', person.email, 'email');
+    email.placeholder = 'name@example.org';
     row.append(
       contentField(t('Name', '姓名'), textInput('organizer-name', person.name)),
       contentField(t('Affiliation (English)', '单位（英文）'), textInput('organizer-affiliation', person.affiliation)),
-      contentField(t('Affiliation (Chinese)', '单位（中文）'), textInput('organizer-affiliationZh', person.affiliationZh))
+      contentField(t('Affiliation (Chinese)', '单位（中文）'), textInput('organizer-affiliationZh', person.affiliationZh)),
+      contentField(t('Email (optional)', '邮箱（可选）'), email)
     );
     const remove = node('button', 'secondary', t('Remove', '删除'));
     remove.type = 'button';
@@ -511,12 +547,15 @@
 
   function webmasterRow(person = {}) {
     const row = node('div', 'webmaster-row');
+    const email = textInput('webmaster-email', person.email, 'email');
+    email.placeholder = 'name@example.org';
     row.append(
       contentField(t('Name', '姓名'), textInput('webmaster-name', person.name)),
       contentField(t('Affiliation (English)', '单位（英文）'), textInput('webmaster-affiliation', person.affiliation)),
       contentField(t('Affiliation (Chinese)', '单位（中文）'), textInput('webmaster-affiliationZh', person.affiliationZh)),
       contentField(t('Role (English)', '角色（英文）'), textInput('webmaster-role', person.role)),
-      contentField(t('Role (Chinese)', '角色（中文）'), textInput('webmaster-roleZh', person.roleZh))
+      contentField(t('Role (Chinese)', '角色（中文）'), textInput('webmaster-roleZh', person.roleZh)),
+      contentField(t('Email (optional)', '邮箱（可选）'), email)
     );
     const remove = node('button', 'secondary', t('Remove', '删除'));
     remove.type = 'button';
@@ -590,15 +629,29 @@
     webmasterField.append(addWebmaster);
     form.append(webmasterField);
 
-    const note = node('fieldset', 'content-pair');
-    note.append(node('legend', '', t('Details schedule note', '时间与形式说明')));
-    const noteGrid = node('div', 'content-grid');
-    noteGrid.append(
-      contentField(t('English', '英文'), textArea('scheduleNote', site.scheduleNote, 4)),
-      contentField('中文', textArea('scheduleNoteZh', site.scheduleNoteZh, 4))
+    const defaults = site.defaultTalkTime || {};
+    const talkTimeField = node('fieldset', 'content-pair');
+    talkTimeField.append(node('legend', '', t('Default report time (UTC)', '默认报告时间（UTC）')));
+    const talkTimeGrid = node('div', 'content-grid');
+    const weekdaySelect = document.createElement('select');
+    weekdaySelect.dataset.field = 'defaultTalkDay';
+    for (const [value, english, chinese] of WEEKDAYS) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = t(english, chinese);
+      if (value === (defaults.day || 'Friday')) option.selected = true;
+      weekdaySelect.append(option);
+    }
+    talkTimeGrid.append(
+      contentField(t('Weekday', '星期'), weekdaySelect),
+      contentField(t('Start', '开始'), textInput('defaultTalkStart', defaults.start || '12:00', 'time')),
+      contentField(t('End', '结束'), textInput('defaultTalkEnd', defaults.end || '13:00', 'time'))
     );
-    note.append(noteGrid);
-    form.append(note);
+    talkTimeField.append(talkTimeGrid);
+    talkTimeField.append(node('p', 'field-hint', t(
+      'Enter times in UTC. This is only the default for new reports and the schedule note. Existing reports keep their own times. Visitors see local time.',
+      '请以 UTC 填写。这里只作为新报告的默认时间和日程说明；已有报告保留自己的时间。访客看到的是本地时区时间。')));
+    form.append(talkTimeField);
 
     const actions = node('div', 'form-actions admin-actions');
     const save = node('button', '', t('Save site content', '保存站点内容'));
@@ -613,14 +666,17 @@
       const value = name => form.querySelector('[data-field="' + name + '"]').value.trim();
       const taglineEn = value('tagline');
       const taglineZh = value('taglineZh');
-      const noteEn = value('scheduleNote');
-      const noteZh = value('scheduleNoteZh');
-      if (!taglineEn || !taglineZh) {
-        setStatus(t('Enter the tagline in both languages.', '请填写两种语言的首页标语。'), 'error');
+      const defaultDay = value('defaultTalkDay') || 'Friday';
+      const defaultStart = value('defaultTalkStart');
+      const defaultEnd = value('defaultTalkEnd');
+      const clock = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+      if (!clock.test(defaultStart) || !clock.test(defaultEnd) || defaultEnd <= defaultStart) {
+        setStatus(t('Enter valid start and end times; the end must be later than the start.',
+                    '请填写有效的开始和结束时间，结束时间应晚于开始时间。'), 'error');
         return;
       }
-      if (!noteEn || !noteZh) {
-        setStatus(t('Enter the schedule note in both languages.', '请填写两种语言的时间与形式说明。'), 'error');
+      if (!taglineEn || !taglineZh) {
+        setStatus(t('Enter the tagline in both languages.', '请填写两种语言的首页标语。'), 'error');
         return;
       }
       const pairs = Array.from(rows.querySelectorAll('.about-row')).map(row => ({
@@ -637,11 +693,16 @@
       const organizers = Array.from(organizerList.querySelectorAll('.organizer-row')).map(row => ({
         name: row.querySelector('[data-field="organizer-name"]').value.trim(),
         affiliation: row.querySelector('[data-field="organizer-affiliation"]').value.trim(),
-        affiliationZh: row.querySelector('[data-field="organizer-affiliationZh"]').value.trim()
-      })).filter(person => person.name || person.affiliation || person.affiliationZh);
+        affiliationZh: row.querySelector('[data-field="organizer-affiliationZh"]').value.trim(),
+        email: row.querySelector('[data-field="organizer-email"]').value.trim()
+      })).filter(person => person.name || person.affiliation || person.affiliationZh || person.email);
       for (const person of organizers) {
         if (!person.name) {
           setStatus(t('Each organizer needs a name.', '每位组织者都需要姓名。'), 'error');
+          return;
+        }
+        if (person.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(person.email)) {
+          setStatus(t('Enter a valid email for the organizer.', '请填写有效的组织者邮箱。'), 'error');
           return;
         }
       }
@@ -650,11 +711,16 @@
         affiliation: row.querySelector('[data-field="webmaster-affiliation"]').value.trim(),
         affiliationZh: row.querySelector('[data-field="webmaster-affiliationZh"]').value.trim(),
         role: row.querySelector('[data-field="webmaster-role"]').value.trim(),
-        roleZh: row.querySelector('[data-field="webmaster-roleZh"]').value.trim()
-      })).filter(person => person.name || person.affiliation || person.affiliationZh || person.role || person.roleZh);
+        roleZh: row.querySelector('[data-field="webmaster-roleZh"]').value.trim(),
+        email: row.querySelector('[data-field="webmaster-email"]').value.trim()
+      })).filter(person => person.name || person.affiliation || person.affiliationZh || person.role || person.roleZh || person.email);
       for (const person of webmasters) {
         if (!person.name) {
           setStatus(t('Each website administrator needs a name.', '每位网站管理员都需要姓名。'), 'error');
+          return;
+        }
+        if (person.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(person.email)) {
+          setStatus(t('Enter a valid email for the website administrator.', '请填写有效的网站管理员邮箱。'), 'error');
           return;
         }
       }
@@ -666,8 +732,13 @@
           data.site.taglineZh = taglineZh;
           data.site.about = pairs.map(pair => pair.en);
           data.site.aboutZh = pairs.map(pair => pair.zh);
-          data.site.scheduleNote = noteEn;
-          data.site.scheduleNoteZh = noteZh;
+          const [scheduleEn, scheduleZh] = scheduleText(defaultDay, defaultStart, defaultEnd, false);
+          const [programmeEn, programmeZh] = scheduleText(defaultDay, defaultStart, defaultEnd, true);
+          data.site.scheduleNote = scheduleEn;
+          data.site.scheduleNoteZh = scheduleZh;
+          data.site.programmeNote = programmeEn;
+          data.site.programmeNoteZh = programmeZh;
+          data.site.defaultTalkTime = {day: defaultDay, start: defaultStart, end: defaultEnd, timezone: 'UTC'};
           data.site.organizers = organizers;
           data.site.webmasters = webmasters;
           delete data.site.webmaster;
@@ -704,11 +775,15 @@
       return;
     }
     const list = node('div', 'manage-list');
+    const defaults = siteDefaultTime();
     for (const talk of talks) {
+      const shownStart = talk.start || defaults.start;
+      const shownEnd = talk.end || defaults.end;
+      const shownZone = talk.timezone || defaults.timezone || 'UTC';
       const item = node('article', 'manage-talk');
       const info = node('div', 'manage-info');
       info.append(
-        node('p', 'manage-date', talk.date + (talk.start ? ' · ' + talk.start + '–' + talk.end + ' ' + talk.timezone : '')),
+        node('p', 'manage-date', talk.date + (shownStart ? ' · ' + shownStart + '–' + shownEnd + ' ' + shownZone : '')),
         node('h3', '', talk.title),
         node('p', 'manage-speaker', [talk.speaker, talk.affiliation].filter(Boolean).join(' · '))
       );
@@ -748,10 +823,10 @@
     schedule.append(
       contentField(t('Date', '日期'), textInput('date', talk.date, 'date')),
       contentField(t('Start', '开始'), textInput('start', talk.start, 'time')),
-      contentField(t('End', '结束'), textInput('end', talk.end, 'time')),
-      contentField(t('Time zone', '时区'), textInput('timezone', talk.timezone || 'UTC'))
+      contentField(t('End', '结束'), textInput('end', talk.end, 'time'))
     );
     form.append(schedule);
+    form.append(node('p', 'field-hint', t('Times are entered and stored in UTC.', '时间以 UTC 填写和保存。')));
 
     const section = document.createElement('select');
     section.dataset.field = 'section';
@@ -795,14 +870,13 @@
       const date = value('date');
       const start = value('start');
       const end = value('end');
-      const timezone = value('timezone') || 'UTC';
       const sectionValue = value('section');
       if (!title || !speaker) {
         setStatus(t('Enter a title and speaker.', '请填写题目和报告人。'), 'error');
         return;
       }
       try {
-        validateSchedule(date, start, end, timezone);
+        validateSchedule(date, start, end, 'UTC');
       } catch (error) {
         setStatus(error.message, 'error');
         return;
@@ -815,7 +889,7 @@
         date,
         start,
         end,
-        timezone,
+        timezone: 'UTC',
         abstract: form.querySelector('[data-field="abstract"]').value.trim(),
         references: parseReferences(form.querySelector('[data-field="references"]').value)
       };
@@ -995,10 +1069,9 @@
     const date = card.querySelector('[data-name="date"]').value;
     const start = card.querySelector('[data-name="start"]').value;
     const end = card.querySelector('[data-name="end"]').value;
-    const timezone = card.querySelector('[data-name="timezone"]').value.trim() || 'UTC';
     const section = card.querySelector('[data-name="section"]').value;
 
-    validateSchedule(date, start, end, timezone);
+    validateSchedule(date, start, end, 'UTC');
 
     await updateSeminar(data => {
       data.talks = Array.isArray(data.talks) ? data.talks : [];
@@ -1008,7 +1081,7 @@
         date,
         start,
         end,
-        timezone,
+        timezone: 'UTC',
         title: submission.title,
         speaker: submission.speaker,
         affiliation: submission.affiliation || '',

@@ -24,15 +24,16 @@
       {
         "name": "Leonardo Modesto",
         "affiliation": "University of Cagliari",
-        "affiliationZh": "卡利亚里大学"
+        "affiliationZh": "卡利亚里大学",
+        "email": ""
       }
     ],
     "participantsHeading": "Speakers & attendees",
     "participantsHeadingZh": "报告人与参会者",
     "participantsNote": "This list is compiled from seminar registrations. If you registered and would prefer not to be listed, please contact the organizers.",
     "participantsNoteZh": "本名单根据研讨会报名整理。如果你已报名但不愿在此列出，请联系组织者。",
-    "programmeNote": "Talks are usually held online on Fridays, 12:00–13:00 UTC, and consist of a 50-minute presentation followed by Q&A.",
-    "programmeNoteZh": "报告通常每周五 12:00–13:00 UTC 在线举行，包括 50 分钟报告与问答环节。",
+    "programmeNote": "Talks are usually held online on Fridays, 12:00–13:00 UTC, and consist of a 50-minute talk followed by Q&A.",
+    "programmeNoteZh": "报告通常每周五 12:00–13:00 UTC 在线举行，每场 50 分钟报告加问答。",
     "formEndpoint": "https://nonlocal-gravity-forms.2680600103.workers.dev",
     "github": {
       "siteRepo": "nonlocalgravityseminar/nonlocalgravityseminar.github.io",
@@ -47,10 +48,17 @@
         "affiliation": "Fudan University",
         "affiliationZh": "复旦大学",
         "role": "Website administrator",
-        "roleZh": "网站管理员"
+        "roleZh": "网站管理员",
+        "email": ""
       }
     ],
-    "turnstileSiteKey": "0x4AAAAAAGlgCHOqfb01doCR"
+    "turnstileSiteKey": "0x4AAAAAAGlgCHOqfb01doCR",
+    "defaultTalkTime": {
+      "day": "Friday",
+      "start": "12:00",
+      "end": "13:00",
+      "timezone": "UTC"
+    }
   },
   "talks": [
     {

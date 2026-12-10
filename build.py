@@ -184,6 +184,7 @@ def page(site, *, page_key, title_en, title_zh, description_en, description_zh,
 {robots_tag}  <title data-zh="{attr(title_zh)}">{escape(title_en)}</title>
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/theme.css">
 {script_tags}</head>
 <body class="public-page page-{stem}">
 {header(site, page_key)}
@@ -229,8 +230,12 @@ def organizers_html(site):
     if not organizers and not webmasters:
         return ""
 
-    def person_line(name, affiliation="", affiliation_zh="", role="", role_zh=""):
-        line = f'<span class="credit-name">{escape(name)}</span>'
+    def person_line(name, affiliation="", affiliation_zh="", role="", role_zh="", email=""):
+        if email:
+            name_html = f'<a class="credit-name" href="mailto:{attr(email)}">{escape(name)}</a>'
+        else:
+            name_html = f'<span class="credit-name">{escape(name)}</span>'
+        line = name_html
         affiliation_en = escape(affiliation or "")
         affiliation_zh = escape(affiliation_zh or affiliation or "")
         if affiliation_en:
@@ -248,6 +253,7 @@ def organizers_html(site):
             person["name"],
             person.get("affiliation", ""),
             person.get("affiliationZh", ""),
+            email=person.get("email", ""),
         ))
     for webmaster in webmasters:
         lines.append(person_line(
@@ -256,6 +262,7 @@ def organizers_html(site):
             webmaster.get("affiliationZh", ""),
             webmaster.get("role") or "Website administrator",
             webmaster.get("roleZh") or "网站管理员",
+            email=webmaster.get("email", ""),
         ))
     return f"""<section class="credits" aria-label="Organizers" data-zh-aria-label="组织者">
 <p class="credit-label"><a class="credit-admin-link" href="./admin.html" data-zh="组织者">Organizers</a><span data-zh="：">:</span></p>
@@ -337,6 +344,21 @@ def write_calendars(talks):
     for old in CALENDAR_DIR.glob("*.ics"):
         if old.name not in wanted:
             old.unlink()
+
+
+def effective_talks(talks, site):
+    default = site.get("defaultTalkTime") or {}
+    result = []
+    for talk in talks:
+        item = dict(talk)
+        # Existing talks keep their explicit times. The global default only
+        # fills in new talks that do not have a time yet.
+        if not item.get("start") and default.get("start"):
+            item["start"] = default["start"]
+            item["end"] = default.get("end") or ""
+            item["timezone"] = default.get("timezone") or "UTC"
+        result.append(item)
+    return result
 
 
 def build_index(site, talks):
@@ -930,7 +952,8 @@ def main():
         print(f"Invalid data: {error}", file=sys.stderr)
         return 1
 
-    talks = data.get("talks", [])
+    raw_talks = data.get("talks", [])
+    talks = effective_talks(raw_talks, site)
     participants = data.get("participants", [])
     speaker_links = build_speaker_pages(site, talks, participants)
     pages = {
